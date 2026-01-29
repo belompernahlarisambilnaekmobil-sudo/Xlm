@@ -1,0 +1,23 @@
+// tools/cli/src/commands/wallet/index.ts
+import { Command } from 'commander';
+import create from './create';
+import importWallet from './import';
+import list from './list';
+import multisig from './multisig';
+import ledger from './ledger';
+import biometric from './biometric';
+import recovery from './recovery';
+import backup from './backup';
+
+const walletCommand = new Command('wallet')
+  .description('Manage Stellar wallets')
+  .addCommand(create)
+  .addCommand(importWallet)
+  .addCommand(list)
+  .addCommand(multisig)
+  .addCommand(ledger)
+  .addCommand(biometric)
+  .addCommand(recovery)
+  .addCommand(backup);
+
+export default walletCommand;
